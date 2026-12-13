@@ -151,7 +151,10 @@ export function showWslAutoMoveNotices(
     if (!notice) {
       continue
     }
-    if (notice.kind === 'moved' && notice.skipped?.some(({ id }) => nameOf(id) === undefined)) {
+    if (
+      notice.kind !== 'needs-attention' &&
+      notice.skipped?.some(({ id }) => nameOf(id) === undefined)
+    ) {
       missingNames = true
     }
     const { distro } = record
